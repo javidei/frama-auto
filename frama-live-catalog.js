@@ -5,8 +5,8 @@
 if(window.__FRAMA_LIVE_STARTED)return;
 window.__FRAMA_LIVE_STARTED=true;
 window.FRAMA_LIVE_ACTIVE=true;
-const API="https://xoiewvlhhjllmiqdplvw.supabase.co";
-const KEY="sb_publishable_eBHjp2U4psVcldgzPPLKzw_9YIUXy8D";
+const API="https://avboupigkstzprrgvlhr.supabase.co";
+const KEY="sb_publishable_eyFLhKFk9HXAab4q1cxG4A_-_la1-OI";
 const BASE=location.pathname==="/frama-auto"||location.pathname.startsWith("/frama-auto/")?"/frama-auto":"";
 const GOLF="volkswagen-golf-gti-mk6-adidas";
 const esc=x=>String(x??"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;").replace(/'/g,"&#39;");
