@@ -3,8 +3,8 @@
 "use strict";
 if(window.__FRAMA_CONTACT_STARTED)return;
 window.__FRAMA_CONTACT_STARTED=true;
-const API="https://avboupigkstzprrgvlhr.supabase.co";
-const KEY="sb_publishable_eyFLhKFk9HXAab4q1cxG4A_-_la1-OI";
+const API="https://xoiewvlhhjllmiqdplvw.supabase.co";
+const KEY="sb_publishable_eBHjp2U4psVcldgzPPLKzw_9YIUXy8D";
 const settingsUrl=API+"/rest/v1/frama_contact_settings?id=eq.1&select=whatsapp,instagram_url,facebook_url";
 let config={whatsapp:"+34604905078",instagram_url:"",facebook_url:""};
 const esc=s=>String(s||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));

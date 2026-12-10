@@ -2,10 +2,10 @@
 (function () {
 "use strict";
 const BASE = location.pathname.startsWith("/frama-auto") ? "/frama-auto/" : "/";
-const API = "https://avboupigkstzprrgvlhr.supabase.co";
-const KEY = "sb_publishable_eyFLhKFk9HXAab4q1cxG4A_-_la1-OI";
+const API = "https://xoiewvlhhjllmiqdplvw.supabase.co";
+const KEY = "sb_publishable_eBHjp2U4psVcldgzPPLKzw_9YIUXy8D";
 const BUCKET = "frama-vehicle-photos";
-const CACHE_KEY = "frama-auto-auth-v1";
+const CACHE_KEY = "frama-auto-auth-xoiewvlhhjllmiqdplvw-v1";
 const TYPES = ["Vista principal","Frontal","Trasera","Lateral izquierdo","Lateral derecho","Diagonal delantera","Diagonal trasera","Carrocería","Capó","Techo","Interior general","Salpicadero","Volante","Cuadro de instrumentos","Pantalla multimedia","Consola central","Asientos delanteros","Asientos traseros","Maletero","Llantas","Neumáticos","Faros delanteros","Pilotos traseros","Retrovisores","Motor","Equipamiento especial"];
 const STATUSES = [["disponible","Disponible"],["reservado","Reservado"],["vendido","Vendido"],["en_importacion","En importación"]];
 let root, token=null, role=null, user=null, vehicles=[], editing=null, gallery=[], saved=false, saving=false;
