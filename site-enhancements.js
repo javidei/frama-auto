@@ -1,15 +1,15 @@
 /* FRAMA AUTO v0.1.7 · compatibilidad con export estático de GitHub Pages.
-   El número WhatsApp es ficticio (rango 555 reservado para ejemplos).
+   Número oficial de WhatsApp de FRAMA AUTO.
    La administración usa Supabase; los datos públicos se consultan con acceso de solo lectura. */
 (() => {
   "use strict";
-  if (!document.querySelector("script[data-frama-contact]")) { const script=document.createElement("script");script.src=(location.pathname.startsWith("/frama-auto")?"/frama-auto":"")+"/frama-contact.js?v=0.2.0";script.defer=true;script.dataset.framaContact="true";document.head.appendChild(script); }
+  if (!document.querySelector("script[data-frama-contact]")) { const script=document.createElement("script");script.src=(location.pathname.startsWith("/frama-auto")?"/frama-auto":"")+"/frama-contact.js?v=0.2.1";script.defer=true;script.dataset.framaContact="true";document.head.appendChild(script); }
   if(!document.querySelector('script[src$="/pwa-register.js"]')){
     const base=location.pathname==="/frama-auto"||location.pathname.startsWith("/frama-auto/")?"/frama-auto":"";
     const script=document.createElement("script");script.src=base+"/pwa-register.js";script.defer=true;document.head.append(script);
   }
   const VERSION = "0.1.7";
-  const TEST_PHONE = "12025550148";
+  const CONTACT_PHONE = "34604905078";
   const base = location.pathname === "/frama-auto" || location.pathname.startsWith("/frama-auto/") ? "/frama-auto" : "";
   const message = encodeURIComponent("Hola, he visto FRAMA AUTO y quiero información sobre un vehículo.");
 
@@ -64,12 +64,12 @@
       const anchor = document.createElement("a");
       anchor.id = "frama-whatsapp";
       anchor.className = "whatsapp-fab";
-      anchor.style.display = "none"; // hasta cargar el número real desde Supabase
-      anchor.href = "https://wa.me/" + TEST_PHONE + "?text=" + message;
+      anchor.style.display = "inline-flex";
+      anchor.href = "https://wa.me/" + CONTACT_PHONE + "?text=" + message;
       anchor.target = "_blank";
       anchor.rel = "noopener noreferrer";
-      anchor.title = "Número de prueba. Sustituir por el teléfono real antes de usarlo con clientes";
-      anchor.setAttribute("aria-label", "WhatsApp de prueba: número ficticio, no se reciben mensajes");
+      anchor.title = "Contactar con FRAMA AUTO por WhatsApp";
+      anchor.setAttribute("aria-label", "Contactar con FRAMA AUTO por WhatsApp");
       anchor.innerHTML = "<svg viewBox=\"0 0 32 32\" width=\"36\" height=\"36\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M16 3.3a12.6 12.6 0 0 0-10.87 19L3.4 28.6l6.45-1.7A12.65 12.65 0 1 0 16 3.3Zm0 22.45c-1.77 0-3.5-.48-5.01-1.4l-.36-.21-3.82 1 .99-3.72-.24-.38A9.7 9.7 0 1 1 16 25.75Zm5.43-7.27c-.3-.16-1.77-.88-2.05-.98-.27-.1-.48.15-.68.15s-.77.98-.94 1.17c-.17.2-.35.23-.65.08-.3-.15-1.27-.47-2.42-1.49-.9-.8-1.5-1.77-1.67-2.08-.18-.3-.02-.46.13-.61.14-.14.3-.35.45-.53.15-.17.2-.29.3-.49.1-.2.05-.38-.03-.53-.07-.15-.68-1.64-.94-2.24-.24-.59-.49-.51-.68-.52h-.58c-.2 0-.53.08-.8.38-.28.3-1.05 1.03-1.05 2.5 0 1.48 1.08 2.91 1.23 3.11.15.2 2.12 3.24 5.14 4.54.72.31 1.28.49 1.72.63.73.23 1.38.2 1.9.12.58-.09 1.79-.73 2.04-1.43.25-.7.25-1.3.17-1.43-.08-.13-.28-.2-.59-.35Z\"/></svg>";
       document.body.appendChild(anchor);
     }

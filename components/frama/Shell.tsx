@@ -11,19 +11,19 @@ export function Header() {
 
 type ContactSettings={whatsapp:string;instagram_url:string;facebook_url:string};
 function useContactSettings(){
- const [settings,setSettings]=useState<ContactSettings>({whatsapp:"",instagram_url:"",facebook_url:""});
+ const [settings,setSettings]=useState<ContactSettings>({whatsapp:"+34604905078",instagram_url:"",facebook_url:""});
  useEffect(()=>{
    const ctrl=new AbortController();
    fetch("https://avboupigkstzprrgvlhr.supabase.co/rest/v1/frama_contact_settings?id=eq.1&select=whatsapp,instagram_url,facebook_url",{
      headers:{apikey:"sb_publishable_eyFLhKFk9HXAab4q1cxG4A_-_la1-OI"},signal:ctrl.signal,cache:"no-store"
-   }).then(r=>r.ok?r.json():[]).then(rows=>{if(rows?.[0])setSettings(rows[0]);}).catch(()=>{});
+   }).then(r=>r.ok?r.json():[]).then(rows=>{if(rows?.[0])setSettings({...rows[0],whatsapp:"+34604905078"});}).catch(()=>{});
    return ()=>ctrl.abort();
  },[]);
  return settings;
 }
 export function Footer() {
  const contact=useContactSettings();
- return <footer className="footer"><div className="container footer-top"><Logo /><p>Una nueva forma de encontrar<br />tu próximo vehículo.</p><a href="/#catalogo">Explorar el catálogo <Icon name="arrow" size={18} /></a></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} FRAMA AUTO · v0.1.7</span><nav className="footer-links" aria-label="Enlaces del pie de página"><a className="footer-admin-link" href="/administracion">Administración</a><a href="/informacion">Información y privacidad</a></nav><nav className="frama-social-links" id="frama-social-links" aria-label="Redes sociales">{contact.instagram_url&&<a href={contact.instagram_url} target="_blank" rel="noopener noreferrer">Instagram</a>}{contact.facebook_url&&<a href={contact.facebook_url} target="_blank" rel="noopener noreferrer">Facebook</a>}</nav></div></footer>;
+ return <footer className="footer"><div className="container footer-top"><Logo /><p>Una nueva forma de encontrar<br />tu próximo vehículo.</p><a href="/#catalogo">Explorar el catálogo <Icon name="arrow" size={18} /></a></div><div className="container footer-bottom"><span>© {new Date().getFullYear()} FRAMA AUTO · v0.1.7</span><nav className="footer-links" aria-label="Enlaces del pie de página"><a className="footer-admin-link" href="/administracion">Administración</a><a href="/informacion">Información y privacidad</a></nav><nav className="frama-social-links" id="frama-social-links" aria-label="Redes sociales"><a href="tel:+34604905078">604 905 078</a>{contact.instagram_url&&<a href={contact.instagram_url} target="_blank" rel="noopener noreferrer">Instagram</a>}{contact.facebook_url&&<a href={contact.facebook_url} target="_blank" rel="noopener noreferrer">Facebook</a>}</nav></div></footer>;
 }
 export function WhatsappFloating() {
  const contact=useContactSettings();

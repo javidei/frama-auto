@@ -6,7 +6,7 @@ window.__FRAMA_CONTACT_STARTED=true;
 const API="https://avboupigkstzprrgvlhr.supabase.co";
 const KEY="sb_publishable_eyFLhKFk9HXAab4q1cxG4A_-_la1-OI";
 const settingsUrl=API+"/rest/v1/frama_contact_settings?id=eq.1&select=whatsapp,instagram_url,facebook_url";
-let config={whatsapp:"",instagram_url:"",facebook_url:""};
+let config={whatsapp:"+34604905078",instagram_url:"",facebook_url:""};
 const esc=s=>String(s||"").replace(/[&<>"']/g,ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[ch]));
 function style(){
  if(document.getElementById("frama-contact-style"))return;
@@ -18,8 +18,8 @@ function updateFooter(){
  const footer=document.querySelector(".footer-bottom");if(!footer)return;
  let links=document.getElementById("frama-social-links");
  if(!links){links=document.createElement("nav");links.id="frama-social-links";links.className="frama-social-links";links.setAttribute("aria-label","Redes sociales");footer.appendChild(links);}
- const pairs=[["Instagram",config.instagram_url],["Facebook",config.facebook_url]];
- const html=pairs.filter(pair=>/^https:\/\/(?:www\.)?(instagram|facebook)\.com\//i.test(pair[1])).map(pair=>'<a href="'+esc(pair[1])+'" target="_blank" rel="noopener noreferrer">'+pair[0]+'</a>').join("");
+ const pairs=[["604 905 078","tel:+34604905078"],["Instagram",config.instagram_url],["Facebook",config.facebook_url]];
+ const html=pairs.filter(pair=>pair[1]==="tel:+34604905078"||/^https:\/\/(?:www\.)?(instagram|facebook)\.com\//i.test(pair[1])).map(pair=>'<a href="'+esc(pair[1])+'" target="_blank" rel="noopener noreferrer">'+pair[0]+'</a>').join("");
  if(links.innerHTML!==html)links.innerHTML=html;
 }
 function updateWhatsApp(){
@@ -38,7 +38,7 @@ function replaceForm(){
  if(intro&&intro.textContent!=="Información sobre nuestros canales de contacto y atención.")intro.textContent="Información sobre nuestros canales de contacto y atención.";
 }
 function sync(){style();replaceForm();updateFooter();updateWhatsApp();}
-async function load(){try{const res=await fetch(settingsUrl,{headers:{apikey:KEY},cache:"no-store"});if(res.ok){const rows=await res.json();if(rows&&rows[0])config=rows[0];}}catch(e){console.warn("FRAMA AUTO canales:",e);}sync();}
+async function load(){try{const res=await fetch(settingsUrl,{headers:{apikey:KEY},cache:"no-store"});if(res.ok){const rows=await res.json();if(rows&&rows[0])config={...rows[0],whatsapp:"+34604905078"};}}catch(e){console.warn("FRAMA AUTO canales:",e);}sync();}
 let busy=false;const obs=new MutationObserver(()=>{if(busy)return;busy=true;try{sync();}finally{busy=false;}});
 function start(){sync();load();obs.observe(document.body,{childList:true,subtree:true});setTimeout(()=>obs.disconnect(),25000);}
 if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start,{once:true});else start();
